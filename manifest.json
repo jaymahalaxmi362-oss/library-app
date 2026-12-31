@@ -4,16 +4,36 @@
   "display": "standalone",
   "name": "Jay Mahalaxmi Readers Junction",
   "orientation": "portrait",
-  "scope": "/",
+  "scope": "https://github.io",
   "short_name": "JMRJ Library",
-  "start_url": "/",
+  "start_url": "https://github.io",
   "theme_color": "#7f0019",
-  "id": "/index.html",
-  "description": "\"Every shelf holds a new beginning\"- Live seat booking and shift tracker.",
+  "id": "/library-app/index.html",
+  "description": "\"Every shelf holds a new beginning\" - Live seat booking and shift tracker.",
   "lang": "en",
   "prefer_related_applications": false,
   "categories": [
     "books",
     "education"
+  ],
+  "icons": [
+    {
+      "src": "https://github.io",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://github.io",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://github.io",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
