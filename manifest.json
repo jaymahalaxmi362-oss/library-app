@@ -1,0 +1,19 @@
+{
+  "background_color": "#f1f5f9",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Jay Mahalaxmi Readers Junction",
+  "orientation": "portrait",
+  "scope": "/",
+  "short_name": "JMRJ Library",
+  "start_url": "/",
+  "theme_color": "#7f0019",
+  "id": "/index.html",
+  "description": "\"Every shelf holds a new beginning\"- Live seat booking and shift tracker.",
+  "lang": "en",
+  "prefer_related_applications": false,
+  "categories": [
+    "books",
+    "education"
+  ]
+}

@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7f0019" />
+  <title>Jay Mahalaxmi Readers Junction</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <style>
+    :root {
+      --maroon: #7f0019;
+      --gold: #fcd34d;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --green-border: #4ade80;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --red-border: #f87171;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #fbbf24;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+
+    header {
+      background: var(--maroon);
+      color: #fff;
+      padding: 16px 14px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+    }
+    header h1 { font-size: 1.35rem; font-weight: 800; color: var(--gold); }
+    header .sub { font-size: 0.85rem; font-weight: 700; margin-top: 3px; letter-spacing: 0.4px; }
+    header .tagline { font-size: 0.8rem; font-style: italic; opacity: 0.92; margin-top: 4px; }
+    .notice-pill {
+      display: inline-block;
+      margin-top: 8px;
+      background: rgba(255,255,255,0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .sync-badge {
+      display: inline-block;
+      margin-top: 6px;
+      margin-left: 6px;
+      background: #0f172a;
+      color: #4ade80;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .container { max-width: 720px; margin: 0 auto; padding: 12px; }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-form { background: #1e3a8a; color: #fff; }
+    .btn-wa { background: #15803d; color: #fff; }
+    .btn-admin { background: #334155; color: #fff; }
+    .btn-admin.active { background: #d97706; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    .shift-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .shift-tab {
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .shift-tab.active {
+      border-color: var(--maroon);
+      background: #fff1f2;
+    }
+    .shift-tab .title { font-weight: 800; font-size: 0.9rem; }
+    .shift-tab .time { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .shift-tab .fee { font-size: 0.8rem; font-weight: 800; color: var(--maroon); margin-top: 4px; }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.8rem;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 10px;
+    }
+    .legend { display: flex; gap: 10px; align-items: center; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 4px; }
+
+    .floor-scroll { overflow-x: auto; padding-bottom: 4px; }
+    .floor-plan {
+      min-width: 560px;
+      border: 2px solid #94a3b8;
+      border-radius: 14px;
+      padding: 14px;
+      background: #ffffff;
+    }
+    .zone-top, .zone-mid, .zone-bot {
+      display: grid;
+      grid-template-columns: 1.35fr 44px 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+    .zone-top { padding-bottom: 14px; border-bottom: 2px solid #e2e8f0; }
+    .zone-mid { padding: 14px 0; border-bottom: 2px solid #e2e8f0; }
+    .zone-bot { padding-top: 14px; }
+
+    .seat-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .seat-row.right-align { justify-content: flex-end; }
+    .seat-row.left-align { justify-content: flex-start; }
+
+    .seat-btn {
+      width: 38px;
+      height: 36px;
+      border-radius: 7px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      border: 2px solid var(--green-border);
+      background: var(--green-bg);
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .seat-btn:active { transform: scale(0.94); }
+    .seat-btn.occupied {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: var(--red-border);
+    }
+    .seat-btn.pending {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    .ac-unit {
+      background: #e0f2fe;
+      border: 1.5px solid #0284c7;
+      color: #0369a1;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 3px 8px;
+      margin-bottom: 8px;
+      display: inline-block;
+      min-width: 120px;
+    }
+    .ac-vents {
+      font-size: 0.55rem;
+      line-height: 6px;
+      letter-spacing: 4px;
+      color: #0284c7;
+    }
+    .door-vertical {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      background: #e0f2fe;
+      border: 2px solid #0369a1;
+      color: #0369a1;
+      font-weight: 800;
+      font-size: 0.74rem;
+      padding: 12px 6px;
+      border-radius: 6px;
+      text-align: center;
+      margin: 0 auto;
+      letter-spacing: 1px;
+    }
+    .emergency-exit {
+      background: #ede9fe;
+      border: 2px solid #6d28d9;
+      color: #5b21b6;
+      font-weight: 800;
+      font-size: 0.65rem;
+      text-align: center;
+      padding: 10px 6px;
+      border-radius: 8px;
+      line-height: 1.25;
+      width: 74px;
+      flex-shrink: 0;
+    }
+    .bottom-door-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 14px;
+    }
+    .floor-footer-note {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    #adminPanel { display: none; border: 2px solid #d97706; }
+    .admin-tip {
+      background: #fef3c7;
+      color: #78350f;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      margin: 8px 0 10px;
+    }
+    .booking-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+    .badge { padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; }
+    .badge.verified { background: var(--green-bg); color: var(--green); }
+    .badge.pending { background: var(--amber-bg); color: var(--amber); }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 16px;
+      padding: 16px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.25);
+    }
+    .qr-box {
+      text-align: center;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+    .upi-pill {
+      display: inline-block;
+      margin-top: 6px;
+      background: #e2e8f0;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .field { margin-bottom: 9px; }
+    .field label { display: block; font-size: 0.76rem; font-weight: 700; margin-bottom: 3px; color: #334155; }
+    .field input {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Jay Mahalaxmi Readers Junction</h1>
+    <div class="sub">SEAT LAYOUT • Total Seats: 51</div>
+    <div class="tagline">"Every shelf holds a new beginning"</div>
+    <div>
+      <span class="notice-pill">Gate Closing Time: 10:00 PM Daily</span>
+      <span class="sync-badge" id="syncStatus">Sync: Local Mode</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="quick-actions">
+      <a class="btn btn-form" href="https://docs.google.com/forms/d/e/1FAIpQLSc_2ikhlGdtiupPSP50_Gt4m_5LPSoRAkWh8iv-7G6sAJxh5g/viewform" target="_blank" rel="noopener">Registration Form</a>
+      <a class="btn btn-wa" href="https://wa.me/919310483957" target="_blank" rel="noopener">WhatsApp Help</a>
+      <button type="button" class="btn btn-admin" id="adminToggleBtn" onclick="toggleAdminMode()">Admin</button>
+    </div>
+
+    <div class="card" id="adminPanel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>Admin Dashboard (Unlocked)</strong>
+        <div>
+          <button type="button" class="btn" style="background:#0284c7;color:#fff;padding:5px 10px;margin-right:4px;" onclick="syncFromCloud(true)">Refresh Now</button>
+          <button type="button" class="btn" style="background:#e2e8f0;padding:5px 10px;" onclick="logoutAdmin()">Exit Admin</button>
+        </div>
+      </div>
+      <div class="admin-tip"><strong>Seat Override:</strong> Tap any seat in the floor plan below to switch it between <em>Available</em> and <em>Occupied</em> for the selected shift. All changes auto-sync to the cloud.</div>
+      <h4 style="font-size:0.86rem;margin-bottom:8px;">UPI Payments &amp; Seat Bookings</h4>
+      <div id="adminBookingsList"></div>
+    </div>
+
+    <div class="card">
+      <div class="shift-tabs">
+        <div class="shift-tab active" id="tab-half" onclick="selectShift('half')">
+          <div class="title">Half-Day Shift</div>
+          <div class="time">9:00 AM – 3:00 PM</div>
+          <div class="fee" id="feeLabelHalf">₹500 / month</div>
+        </div>
+        <div class="shift-tab" id="tab-full" onclick="selectShift('full')">
+          <div class="title">Full-Day Shift</div>
+          <div class="time">9:00 AM – 9:00 PM</div>
+          <div class="fee" id="feeLabelFull">₹800 / month</div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div id="seatSummary"><strong>51</strong> Available • <strong>0</strong> Occupied</div>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--green);"></i>Available</span>
+          <span><i class="dot" style="background:var(--amber);"></i>Pending</span>
+          <span><i class="dot" style="background:var(--red);"></i>Occupied</span>
+        </div>
+      </div>
+
+      <div class="floor-scroll">
+        <div class="floor-plan">
+          <div class="zone-top">
+            <div>
+              <div class="seat-row right-align" id="row-13-9" style="margin-bottom:12px;"></div>
+              <div class="seat-row right-align" id="row-14-20"></div>
+            </div>
+            <div><div class="door-vertical">DOOR</div></div>
+            <div>
+              <div style="text-align:center;">
+                <div class="ac-unit">❄ AC ❄<div class="ac-vents">| | | | |</div></div>
+              </div>
+              <div class="seat-row left-align" id="row-4-1" style="margin-bottom:12px;"></div>
+              <div class="seat-row left-align" id="row-8-5"></div>
+            </div>
+          </div>
+
+          <div class="zone-mid">
+            <div>
+              <div class="seat-row right-align" id="row-24-21" style="margin-bottom:8px;"></div>
+              <div class="seat-row right-align" id="row-25-28"></div>
+            </div>
+            <div></div>
+            <div>
+              <div class="seat-row left-align" id="row-36-33" style="margin-bottom:8px;"></div>
+              <div class="seat-row left-align" id="row-29-32"></div>
+            </div>
+          </div>
+
+          <div class="zone-bot">
+            <div style="display:flex;gap:10px;align-items:center;justify-content:flex-end;">
+              <div class="emergency-exit">EMERGENCY<br/>EXIT</div>
+              <div>
+                <div class="seat-row left-align" id="row-40-37"></div>
+                <div style="margin:6px 0;">
+                  <div class="ac-unit" style="margin-bottom:0;min-width:110px;">❄ AC ❄<div class="ac-vents">| | | | |</div></div>
+                </div>
+                <div class="seat-row left-align" id="row-41-43"></div>
+              </div>
+            </div>
+            <div></div>
+            <div>
+              <div class="seat-row left-align" id="row-51-48" style="margin-bottom:8px;"></div>
+              <div class="seat-row left-align" id="row-44-47"></div>
+            </div>
+          </div>
+
+          <div class="bottom-door-wrap">
+            <div class="door-vertical">DOOR</div>
+          </div>
+
+          <div class="floor-footer-note">Please check your seat number before sitting • Tap any green seat to book &amp; pay via UPI</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="paymentModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 id="modalTitle" style="font-size:1.05rem;">Book Seat #1</h3>
+        <button type="button" style="background:#f1f5f9;border:none;width:28px;height:28px;border-radius:50%;font-weight:800;cursor:pointer;" onclick="closeModal()">✕</button>
+      </div>
+      <p id="modalShiftInfo" style="font-size:0.82rem;color:#334155;font-weight:600;"></p>
+
+      <div id="bookingFormStep">
+        <div class="qr-box">
+          <div style="font-size:0.82rem;font-weight:700;color:#0f172a;">Pay via UPI (GPay, PhonePe, Paytm, BHIM)</div>
+          <div class="upi-pill" id="upiIdDisplay">UPI ID: poojasingh@ybl</div>
+          <div style="margin-top:8px;">
+            <button type="button" class="btn" style="background:#e2e8f0;color:#0f172a;padding:6px 12px;font-size:0.78rem;" onclick="copyUpiId()">Copy UPI ID</button>
+          </div>
+        </div>
+
+        <a id="upiDeepLink" class="btn" style="width:100%;background:#0f172a;color:#fff;margin-bottom:10px;" href="#">Open UPI App &amp; Pay</a>
+
+        <form onsubmit="confirmSeatBooking(event)">
+          <div class="field">
+            <label>Student Full Name *</label>
+            <input type="text" id="studentName" required placeholder="Enter full name" />
+          </div>
+          <div class="field">
+            <label>Mobile / WhatsApp Number *</label>
+            <input type="tel" id="studentPhone" required placeholder="10-digit mobile number" />
+          </div>
+          <div class="field">
+            <label>12-Digit UPI UTR / Transaction ID *</label>
+            <input type="text" id="utrNumber" required placeholder="Enter UPI reference number" />
+          </div>
+          <button type="submit" id="confirmBtn" class="btn" style="width:100%;background:var(--green);color:#fff;padding:12px;">Confirm Payment &amp; Lock Seat</button>
+        </form>
+      </div>
+
+      <div id="bookingSuccessStep" style="display:none;text-align:center;padding:8px 0;">
+        <h3 style="color:var(--green);margin-bottom:6px;">Seat Locked!</h3>
+        <p id="successMsg" style="font-size:0.84rem;color:var(--muted);margin-bottom:12px;"></p>
+        <a class="btn btn-form" style="width:100%;margin-bottom:8px;" href="https://docs.google.com/forms/d/e/1FAIpQLSc_2ikhlGdtiupPSP50_Gt4m_5LPSoRAkWh8iv-7G6sAJxh5g/viewform" target="_blank" rel="noopener">Open Registration Form Now</a>
+        <button type="button" class="btn" style="width:100%;background:#e2e8f0;" onclick="closeModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var CONFIG = {
+      libraryName: "Jay Mahalaxmi Readers Junction",
+      totalSeats: 51,
+      adminPin: "5157",
+      upiId: "poojasingh@ybl",
+      payeeName: "Jay Mahalaxmi Readers Junction",
+      // Paste your deployed Google Apps Script Web App URL below to enable live multi-device sync:
+      cloudSyncUrl: "PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE",
+      shifts: {
+        half: { name: "Half-Day Shift (9:00 AM – 3:00 PM)", fee: 500 },
+        full: { name: "Full-Day Shift (9:00 AM – 9:00 PM)", fee: 800 }
+      }
+    };
+
+    function seatRange(start, end) {
+      var list = [];
+      if (start <= end) {
+        for (var i = start; i <= end; i++) list.push(i);
+      } else {
+        for (var j = start; j >= end; j--) list.push(j);
+      }
+      return list;
+    }
+
+    var ROWS = {
+      "row-13-9": seatRange(13, 9),
+      "row-14-20": seatRange(14, 20),
+      "row-4-1": seatRange(4, 1),
+      "row-8-5": seatRange(8, 5),
+      "row-24-21": seatRange(24, 21),
+      "row-25-28": seatRange(25, 28),
+      "row-36-33": seatRange(36, 33),
+      "row-29-32": seatRange(29, 32),
+      "row-40-37": seatRange(40, 37),
+      "row-41-43": seatRange(41, 43),
+      "row-51-48": seatRange(51, 48),
+      "row-44-47": seatRange(44, 47)
+    };
+
+    var currentShift = "half";
+    var selectedSeat = null;
+    var isAdmin = false;
+    var isSaving = false;
+
+    var STORAGE_KEY = "jmrj_floorplan_51_cloud";
+    var savedRaw = localStorage.getItem(STORAGE_KEY);
+    var state = savedRaw ? JSON.parse(savedRaw) : {
+      seats: { half: {}, full: {} },
+      bookings: []
+    };
+
+    function hasCloudUrl() {
+      return CONFIG.cloudSyncUrl && CONFIG.cloudSyncUrl.indexOf("http") === 0;
+    }
+
+    function setSyncBadge(text, color) {
+      var el = document.getElementById("syncStatus");
+      el.textContent = text;
+      el.style.color = color || "#4ade80";
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (!hasCloudUrl()) return;
+
+      isSaving = true;
+      setSyncBadge("Sync: Saving...", "#fcd34d");
+      fetch(CONFIG.cloudSyncUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(state)
+      })
+      .then(function(res) { return res.json(); })
+      .then(function() {
+        isSaving = false;
+        setSyncBadge("Sync: Live ●", "#4ade80");
+      })
+      .catch(function() {
+        isSaving = false;
+        setSyncBadge("Sync: Offline", "#f87171");
+      });
+    }
+
+    function syncFromCloud(manual) {
+      if (!hasCloudUrl() || isSaving) return;
+      if (manual) setSyncBadge("Sync: Refreshing...", "#fcd34d");
+
+      fetch(CONFIG.cloudSyncUrl + "?t=" + Date.now())
+        .then(function(res) { return res.json(); })
+        .then(function(remoteData) {
+          if (remoteData && remoteData.seats) {
+            state = remoteData;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            renderFloorPlan();
+            renderAdminBookings();
+          }
+          setSyncBadge("Sync: Live ●", "#4ade80");
+        })
+        .catch(function() {
+          setSyncBadge("Sync: Offline", "#f87171");
+        });
+    }
+
+    function getSeatStatus(shift, seatNum) {
+      return (state.seats[shift] && state.seats[shift][seatNum]) || "available";
+    }
+
+    function init() {
+      document.getElementById("feeLabelHalf").textContent = "₹" + CONFIG.shifts.half.fee + " / month";
+      document.getElementById("feeLabelFull").textContent = "₹" + CONFIG.shifts.full.fee + " / month";
+      document.getElementById("upiIdDisplay").textContent = "UPI ID: " + CONFIG.upiId;
+      renderFloorPlan();
+      renderAdminBookings();
+
+      if (hasCloudUrl()) {
+        syncFromCloud(false);
+        setInterval(function() { syncFromCloud(false); }, 8000);
+      } else {
+        setSyncBadge("Sync: Local Only", "#fcd34d");
+      }
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function() {
+          navigator.serviceWorker.register("sw.js").catch(function() {});
+        });
+      }
+    }
+
+    function selectShift(shift) {
+      currentShift = shift;
+      document.getElementById("tab-half").classList.toggle("active", shift === "half");
+      document.getElementById("tab-full").classList.toggle("active", shift === "full");
+      renderFloorPlan();
+    }
+
+    function renderFloorPlan() {
+      var occCount = 0;
+      for (var s = 1; s <= CONFIG.totalSeats; s++) {
+        if (getSeatStatus(currentShift, s) !== "available") occCount++;
+      }
+
+      Object.keys(ROWS).forEach(function(containerId) {
+        var seatNumbers = ROWS[containerId];
+        var container = document.getElementById(containerId);
+        container.innerHTML = "";
+
+        seatNumbers.forEach(function(num) {
+          var status = getSeatStatus(currentShift, num);
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "seat-btn " + status;
+          btn.textContent = num;
+          btn.title = "Seat " + num + " (" + status + ")";
+          btn.onclick = function() { handleSeatClick(num, status); };
+          container.appendChild(btn);
+        });
+      });
+
+      document.getElementById("seatSummary").innerHTML =
+        "<strong>" + (CONFIG.totalSeats - occCount) + "</strong> Available • <strong>" + occCount + "</strong> Occupied";
+    }
+
+    function handleSeatClick(seatNum, status) {
+      if (isAdmin) {
+        if (status === "available") {
+          state.seats[currentShift][seatNum] = "occupied";
+        } else {
+          delete state.seats[currentShift][seatNum];
+        }
+        saveState();
+        renderFloorPlan();
+        return;
+      }
+
+      if (status !== "available") {
+        alert("Seat #" + seatNum + " is already occupied for the " + CONFIG.shifts[currentShift].name + ". Please choose a green seat.");
+        return;
+      }
+      openPaymentModal(seatNum);
+    }
+
+    function openPaymentModal(seatNum) {
+      selectedSeat = seatNum;
+      var shiftObj = CONFIG.shifts[currentShift];
+
+      document.getElementById("modalTitle").textContent = "Book Seat #" + seatNum;
+      document.getElementById("modalShiftInfo").textContent = shiftObj.name + " • Fee: ₹" + shiftObj.fee;
+
+      var note = encodeURIComponent("Seat " + seatNum + " " + (currentShift === "half" ? "HalfDay" : "FullDay"));
+      var upiUrl = "upi://pay?pa=" + encodeURIComponent(CONFIG.upiId) +
+                   "&pn=" + encodeURIComponent(CONFIG.payeeName) +
+                   "&am=" + shiftObj.fee +
+                   "&cu=INR&tn=" + note;
+
+      document.getElementById("upiDeepLink").href = upiUrl;
+      document.getElementById("bookingFormStep").style.display = "block";
+      document.getElementById("bookingSuccessStep").style.display = "none";
+      document.getElementById("paymentModal").classList.add("open");
+    }
+
+    function copyUpiId() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(CONFIG.upiId).then(function() {
+          alert("UPI ID copied: " + CONFIG.upiId);
+        });
+      } else {
+        prompt("Copy UPI ID:", CONFIG.upiId);
+      }
+    }
+
+    function closeModal() {
+      document.getElementById("paymentModal").classList.remove("open");
+    }
+
+    function confirmSeatBooking(e) {
+      e.preventDefault();
+      if (!selectedSeat) return;
+
+      var name = document.getElementById("studentName").value.trim();
+      var phone = document.getElementById("studentPhone").value.trim();
+      var utr = document.getElementById("utrNumber").value.trim();
+      var shiftObj = CONFIG.shifts[currentShift];
+
+      state.seats[currentShift][selectedSeat] = "pending";
+      state.bookings.unshift({
+        id: Date.now(),
+        seat: selectedSeat,
+        shift: currentShift,
+        amount: shiftObj.fee,
+        name: name,
+        phone: phone,
+        utr: utr,
+        verified: false,
+        date: new Date().toLocaleString()
+      });
+
+      saveState();
+      renderFloorPlan();
+      renderAdminBookings();
+
+      document.getElementById("successMsg").textContent =
+        "Seat #" + selectedSeat + " (" + shiftObj.name + ") is now occupied under " + name + " (UTR: " + utr + "). Please complete your registration form next.";
+      document.getElementById("bookingFormStep").style.display = "none";
+      document.getElementById("bookingSuccessStep").style.display = "block";
+      e.target.reset();
+    }
+
+    function toggleAdminMode() {
+      if (isAdmin) { logoutAdmin(); return; }
+      var pin = prompt("Enter Admin PIN:");
+      if (pin === CONFIG.adminPin) {
+        isAdmin = true;
+        document.getElementById("adminPanel").style.display = "block";
+        document.getElementById("adminToggleBtn").classList.add("active");
+        document.getElementById("adminToggleBtn").textContent = "Admin ON";
+        renderAdminBookings();
+      } else if (pin !== null) {
+        alert("Incorrect PIN.");
+      }
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      document.getElementById("adminPanel").style.display = "none";
+      document.getElementById("adminToggleBtn").classList.remove("active");
+      document.getElementById("adminToggleBtn").textContent = "Admin";
+    }
+
+    function renderAdminBookings() {
+      var list = document.getElementById("adminBookingsList");
+      if (!state.bookings.length) {
+        list.innerHTML = '<p style="font-size:0.78rem;color:var(--muted);">No online UPI bookings recorded yet.</p>';
+        return;
+      }
+
+      list.innerHTML = state.bookings.map(function(b) {
+        var shiftLabel = b.shift === "half" ? "Half-Day" : "Full-Day";
+        var badgeClass = b.verified ? "verified" : "pending";
+        var badgeText = b.verified ? "Verified" : "Pending";
+        var verifyBtn = !b.verified
+          ? '<button type="button" class="btn" style="background:#16a34a;color:#fff;padding:4px 8px;font-size:0.74rem;" onclick="verifyPayment(' + b.id + ')">Verify</button> '
+          : '';
+
+        return (
+          '<div class="booking-item">' +
+            '<div>' +
+              '<strong>Seat #' + b.seat + '</strong> (' + shiftLabel + ') • ₹' + b.amount + '<br/>' +
+              '<span>' + b.name + ' (' + b.phone + ')</span><br/>' +
+              '<span style="color:var(--muted);">UTR: <strong>' + b.utr + '</strong> • ' + b.date + '</span>' +
+            '</div>' +
+            '<div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;">' +
+              '<span class="badge ' + badgeClass + '">' + badgeText + '</span>' +
+              '<div>' +
+                verifyBtn +
+                '<button type="button" class="btn" style="background:#dc2626;color:#fff;padding:4px 8px;font-size:0.74rem;" onclick="freeBooking(' + b.id + ')">Free Seat</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    function verifyPayment(id) {
+      var b = state.bookings.find(function(x) { return x.id === id; });
+      if (!b) return;
+      b.verified = true;
+      state.seats[b.shift][b.seat] = "occupied";
+      saveState();
+      renderFloorPlan();
+      renderAdminBookings();
+    }
+
+    function freeBooking(id) {
+      var idx = state.bookings.findIndex(function(x) { return x.id === id; });
+      if (idx === -1) return;
+      var b = state.bookings[idx];
+      delete state.seats[b.shift][b.seat];
+      state.bookings.splice(idx, 1);
+      saveState();
+      renderFloorPlan();
+      renderAdminBookings();
+    }
+
+    init();
+  </script>
+</body>
+</html>
